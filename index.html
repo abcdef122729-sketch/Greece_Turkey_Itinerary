@@ -533,6 +533,51 @@
     text-align:center;
     margin-top:6px;
   }
+
+  .prep-block{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .prep-block h3{
+    margin:0 0 8px;
+    font-size:0.95rem;
+    color:var(--accent);
+  }
+  .prep-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .prep-list li{
+    margin-bottom:10px;
+    padding-left:22px;
+    position:relative;
+  }
+  .prep-list li:last-child{ margin-bottom:0; }
+  .prep-list li::before{
+    content:"▶";
+    position:absolute;
+    left:0;
+    top:1px;
+    font-size:0.7rem;
+    color:var(--flight);
+  }
+  .prep-list a{
+    color:var(--flight);
+    font-weight:700;
+    font-size:0.88rem;
+    text-decoration:none;
+  }
+  .prep-list a:hover{ text-decoration:underline; }
+  .prep-list span{
+    display:block;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    margin-top:2px;
+  }
 </style>
 </head>
 <body>
@@ -1057,6 +1102,48 @@
   <div class="info-block">
     <h3>📍 カッパドキア — 隠れて信仰を守った土地</h3>
     <p>ヒッタイト帝国（紀元前2000〜1200年頃）の時代から人が住んでいた記録が残る。ローマ帝国時代の迫害を逃れたキリスト教徒たちが、柔らかい凝灰岩をくり抜いて洞窟教会や地下都市（デリンクユなど）を築いた。ビザンツ時代にはフレスコ画で飾られた教会が数多く作られ、ギョレメ野外博物館に今も残る。のちにセルジューク朝・オスマン帝国期にトルコ系住民が定住し、1923年の住民交換までギリシャ系住民も多く暮らしていた。</p>
+  </div>
+</section>
+
+<section class="notes-section">
+  <h2>🎓 出発前の予習リンク</h2>
+  <div class="hint">現地で「見て終わり」にならないよう、行く前に少し予習しておくと理解と楽しさがぐっと増します。エリアごとにおすすめの動画・サイトをまとめました。</div>
+
+  <div class="prep-block">
+    <h3>🇬🇷 アテネ — 古代ギリシャ・アクロポリス</h3>
+    <ul class="prep-list">
+      <li><a href="https://www.youtube.com/watch?v=b36b_ZQlF00" target="_blank" rel="noopener">The Acropolis: How Ancient Greece Built an Eternal Masterpiece（YouTube）</a><span>アクロポリスがどう作られたかを追う歴史ドキュメンタリー。</span></li>
+      <li><a href="https://www.youtube.com/watch?v=8ZDnv110iWo" target="_blank" rel="noopener">The Acropolis of Athens Explained with Reconstructions（YouTube）</a><span>CG再現で当時の姿を視覚的にイメージできる。</span></li>
+      <li><a href="https://www.theacropolismuseum.gr/en" target="_blank" rel="noopener">Acropolis Museum 公式サイト</a><span>出土品や展示の予習に。訪問前に見ておくと現地での理解が深まる。</span></li>
+    </ul>
+  </div>
+
+  <div class="prep-block">
+    <h3>🇬🇷 サントリーニ — ミノア文明とテラ噴火</h3>
+    <ul class="prep-list">
+      <li><a href="https://www.youtube.com/watch?v=MDMNQHAhPOU" target="_blank" rel="noopener">Akrotiri and the Eruption of Thera: The Pompeii of the Aegean（YouTube）</a><span>アクロティリ遺跡と大噴火の関係がコンパクトにわかる。</span></li>
+      <li><a href="https://www.youtube.com/watch?v=D4UrW4VDifE" target="_blank" rel="noopener">Santorini: The Volcano That Shook the Ancient World（YouTube・フルドキュメンタリー）</a><span>火山と文明の関係をじっくり知りたい人向け。</span></li>
+      <li><a href="https://www.visitgreece.gr/experiences/culture/archaeological-sites-and-monuments/akrotiri-of-thira/" target="_blank" rel="noopener">ギリシャ政府観光局：Akrotiri of Thira 公式ページ</a><span>アクロティリ遺跡の公式情報。</span></li>
+    </ul>
+  </div>
+
+  <div class="prep-block">
+    <h3>🇹🇷 イスタンブール — ビザンツ・オスマン帝国</h3>
+    <ul class="prep-list">
+      <li><a href="https://www.youtube.com/watch?v=7ENpKObiarw" target="_blank" rel="noopener">Hagia Sophia: Istanbul's Ancient Mystery（YouTube・PBS NOVA）</a><span>アヤソフィアの建築と歴史をPBSの科学番組が解説。</span></li>
+      <li><a href="https://www.youtube.com/watch?v=5rw3RrtNKeY" target="_blank" rel="noopener">The Story of Hagia Sophia（YouTube・Simple History）</a><span>アニメーションで短時間に歴史の流れをつかめる。</span></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLILtKfUdIVd157Z8uvABhL5s_KqiEwjqu" target="_blank" rel="noopener">Extra History：ビザンツ帝国シリーズ（YouTubeプレイリスト）</a><span>ビザンツ帝国の流れをシリーズもので楽しく学べる。</span></li>
+      <li><a href="https://whc.unesco.org/en/list/356/" target="_blank" rel="noopener">UNESCO世界遺産：Historic Areas of Istanbul 公式ページ</a><span>世界遺産としての価値・見どころの公式解説。</span></li>
+    </ul>
+  </div>
+
+  <div class="prep-block">
+    <h3>🎈 カッパドキア — 奇岩地形と地下都市</h3>
+    <ul class="prep-list">
+      <li><a href="https://www.youtube.com/watch?v=3nS57kb9Zds" target="_blank" rel="noopener">Inside The Mysterious Fairy Chimneys of Cappadocia（YouTube）</a><span>「妖精の煙突」と呼ばれる奇岩地形の成り立ちを紹介。</span></li>
+      <li><a href="https://www.youtube.com/watch?v=I-sYWmlnXl8" target="_blank" rel="noopener">Epic Cappadocia Volcanism 1 - General Geology（YouTube）</a><span>火山活動から奇岩ができるまでを地質学的に解説。</span></li>
+      <li><a href="https://whc.unesco.org/en/list/357/" target="_blank" rel="noopener">UNESCO世界遺産：Göreme National Park and the Rock Sites of Cappadocia 公式ページ</a><span>ギョレメ野外博物館を含む世界遺産の公式解説。</span></li>
+    </ul>
   </div>
 </section>
 </div><!-- /#tab-history -->
