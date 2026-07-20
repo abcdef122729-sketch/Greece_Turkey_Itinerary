@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅行スケジュール 2026/8/6-8/16</title>
+<style>
+  :root{
+    --bg:#f6f5f2;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --ink-soft:#5b6270;
+    --line:#e4e1da;
+    --accent:#2e6f6b;
+    --accent-soft:#e6f1ef;
+    --flight:#3b6ea5;
+    --flight-soft:#eaf1f9;
+    --hotel:#b3743a;
+    --hotel-soft:#f8ecdd;
+    --warn:#b3462f;
+    --warn-soft:#fbeae5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    padding:32px 20px 20px;
+    max-width:760px;
+    margin:0 auto;
+  }
+  header h1{
+    font-size:1.5rem;
+    margin:0 0 4px;
+    font-weight:700;
+  }
+  header .sub{
+    color:var(--ink-soft);
+    font-size:0.95rem;
+  }
+  .route{
+    margin-top:14px;
+    font-size:0.85rem;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:10px 14px;
+    line-height:1.7;
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 20px 60px;
+  }
+  .day{
+    display:flex;
+    gap:14px;
+    margin-top:26px;
+  }
+  .day-marker{
+    flex:0 0 56px;
+    text-align:center;
+  }
+  .day-marker .num{
+    font-size:0.7rem;
+    color:var(--ink-soft);
+  }
+  .day-marker .date{
+    font-weight:700;
+    font-size:1.05rem;
+    margin-top:2px;
+  }
+  .day-marker .dow{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+  .day-line{
+    flex:0 0 2px;
+    background:var(--line);
+    margin:6px 0;
+    position:relative;
+  }
+  .day-body{
+    flex:1;
+    padding-bottom:4px;
+  }
+  .location-tag{
+    display:inline-block;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    letter-spacing:0.02em;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .card.flight{ border-left:4px solid var(--flight); }
+  .card.hotel{ border-left:4px solid var(--hotel); }
+  .card.note{ border-left:4px solid var(--warn); background:var(--warn-soft); }
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:700;
+    font-size:0.95rem;
+    margin-bottom:6px;
+  }
+  .badge{
+    font-size:0.68rem;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:20px;
+    color:#fff;
+  }
+  .badge.flight{ background:var(--flight); }
+  .badge.hotel{ background:var(--hotel); }
+  .badge.note{ background:var(--warn); }
+  .route-line{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:6px 0;
+  }
+  .route-line .time{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    min-width:52px;
+  }
+  .route-line .place{
+    flex:1;
+    font-size:0.92rem;
+  }
+  .route-line .place .airport{
+    color:var(--ink-soft);
+    font-size:0.82rem;
+  }
+  .arrow{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.85rem;
+    margin:2px 0 2px 62px;
+  }
+  .meta{
+    margin-top:8px;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 14px;
+  }
+  .stay-range{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .plain-day{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    padding:6px 2px;
+  }
+  .transfer{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    background:#f2f1ec;
+    border-radius:8px;
+    padding:6px 10px;
+    margin:4px 0 4px 62px;
+  }
+  .day-note{
+    margin-top:2px;
+  }
+  .day-note summary{
+    cursor:pointer;
+    font-size:0.8rem;
+    font-weight:700;
+    color:var(--accent);
+    padding:8px 2px;
+    list-style:none;
+  }
+  .day-note summary::-webkit-details-marker{ display:none; }
+  .day-note[open] summary{ padding-bottom:4px; }
+  .day-note textarea{
+    width:100%;
+    min-height:70px;
+    resize:vertical;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 10px;
+    font-family:inherit;
+    font-size:0.85rem;
+    color:var(--ink);
+    background:#fcfbf9;
+  }
+  .day-note textarea:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+  footer{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 20px 40px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  footer a{ color:var(--accent); }
+
+  .notes-section{
+    max-width:760px;
+    margin:36px auto 0;
+    padding:0 20px;
+  }
+  .notes-section h2{
+    font-size:1.15rem;
+    margin:0 0 4px;
+  }
+  .notes-section .hint{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .notes-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media (max-width:520px){
+    .notes-grid{ grid-template-columns:1fr; }
+  }
+  .note-block{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  .note-block label{
+    display:block;
+    font-weight:700;
+    font-size:0.88rem;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .note-block textarea{
+    width:100%;
+    min-height:110px;
+    resize:vertical;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px;
+    font-family:inherit;
+    font-size:0.88rem;
+    color:var(--ink);
+    background:#fcfbf9;
+  }
+  .note-block textarea:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+
+  .todo-block{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .todo-add-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .todo-add-row input{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    font-family:inherit;
+    font-size:0.9rem;
+    background:#fcfbf9;
+    color:var(--ink);
+  }
+  .todo-add-row input:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+  .todo-add-row button{
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    font-size:0.85rem;
+    padding:0 18px;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  .todo-add-row button:hover{ opacity:0.9; }
+  .todo-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .todo-item{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding:6px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  .todo-item:last-child{ border-bottom:none; }
+  .todo-item input[type="checkbox"]{
+    margin:6px;
+    width:19px;
+    height:19px;
+    flex:0 0 auto;
+    accent-color:var(--accent);
+  }
+  .todo-text{
+    flex:1;
+    font-size:0.9rem;
+    padding:8px 0;
+  }
+  .todo-item.done .todo-text{
+    text-decoration:line-through;
+    color:var(--ink-soft);
+  }
+  .todo-del{
+    flex:0 0 auto;
+    border:none;
+    background:none;
+    color:var(--ink-soft);
+    font-size:1rem;
+    cursor:pointer;
+    padding:10px 8px;
+    line-height:1;
+  }
+  .todo-del:hover{ color:var(--warn); }
+
+  .reco-area{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:4px 16px;
+    margin-bottom:12px;
+  }
+  .reco-area summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:1.02rem;
+    padding:12px 0;
+    list-style:none;
+  }
+  .reco-area summary::-webkit-details-marker{ display:none; }
+  .reco-area summary::before{
+    content:"▸ ";
+    color:var(--accent);
+  }
+  .reco-area[open] summary::before{
+    content:"▾ ";
+  }
+  .reco-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    padding-bottom:16px;
+  }
+  @media (max-width:560px){
+    .reco-cols{ grid-template-columns:1fr; }
+  }
+  .reco-col h3{
+    font-size:0.9rem;
+    margin:0 0 8px;
+    color:var(--accent);
+  }
+  .reco-list{
+    margin:0;
+    padding-left:20px;
+    font-size:0.86rem;
+  }
+  .reco-list li{
+    margin-bottom:10px;
+  }
+  .reco-list li strong{
+    display:inline;
+  }
+  .reco-list li span{
+    display:block;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    margin-top:2px;
+  }
+
+  .tabs{
+    max-width:760px;
+    margin:18px auto 0;
+    padding:0 20px;
+    display:flex;
+    gap:6px;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:var(--bg);
+    z-index:10;
+  }
+  .tab-btn{
+    flex:1;
+    border:none;
+    background:none;
+    font-family:inherit;
+    font-size:0.92rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    padding:13px 4px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    margin-bottom:-1px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tab-btn.active{
+    color:var(--accent);
+    border-bottom-color:var(--accent);
+  }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  .geo-flow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px 4px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:18px;
+  }
+  .geo-step{
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:8px 12px;
+    text-align:center;
+    flex:1 1 130px;
+  }
+  .geo-title{
+    font-weight:700;
+    font-size:0.88rem;
+    color:var(--accent);
+  }
+  .geo-sub{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .geo-arrow{
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    text-align:center;
+    flex:0 0 auto;
+    padding:0 2px;
+  }
+  @media (max-width:560px){
+    .geo-flow{ flex-direction:column; }
+    .geo-arrow{ padding:4px 0; }
+    .geo-step{ width:100%; }
+  }
+
+  .info-block{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:12px;
+  }
+  .info-block h3{
+    margin:0 0 6px;
+    font-size:0.95rem;
+    color:var(--accent);
+  }
+  .info-block p{
+    margin:0;
+    font-size:0.88rem;
+    color:var(--ink);
+  }
+
+  .map-wrap{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px;
+    margin-bottom:18px;
+  }
+  .map-wrap svg{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .map-wrap svg text{
+    font-family:inherit;
+  }
+  .map-pin circle{
+    fill:var(--warn);
+    stroke:#fff;
+    stroke-width:2;
+  }
+  .map-pin text{
+    text-anchor:middle;
+    font-size:15px;
+    font-weight:700;
+    fill:var(--ink);
+  }
+  .map-sea{
+    text-anchor:middle;
+    font-size:13px;
+    font-style:italic;
+    fill:#6f96a3;
+  }
+  .map-country{
+    text-anchor:middle;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:2px;
+    fill:#a68a5b;
+  }
+  .map-caption{
+    font-size:0.74rem;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-top:6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MITSUI / HANYU 様 旅行スケジュール</h1>
+  <div class="sub">2026年8月6日（木）〜8月16日（日）・搭乗者：MITSUI YUTAKA / HANYU SHUNSUKE</div>
+  <div class="route">
+    東京 → バンコク → ニューデリー → アテネ → サントリーニ → アテネ → イスタンブール → カッパドキア → イスタンブール → 北京 → ソウル → 東京
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn" data-tab="itinerary" type="button">旅程</button>
+  <button class="tab-btn" data-tab="geography" type="button">地理</button>
+  <button class="tab-btn" data-tab="history" type="button">歴史</button>
+  <button class="tab-btn" data-tab="food" type="button">食</button>
+</nav>
+
+<div id="tab-itinerary" class="tab-panel">
+<main>
+
+  <!-- Day1 8/6 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">1日目</div>
+      <div class="date">8/6</div>
+      <div class="dow">木</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> 東京 → バンコク → ニューデリー</div>
+        <div class="route-line"><div class="time">08:55</div><div class="place">東京（NRT）<div class="airport">成田国際空港</div></div></div>
+        <div class="arrow">↓ H11225（コードシェア：VZ）</div>
+        <div class="route-line"><div class="time">13:45</div><div class="place">バンコク（BKK）</div></div>
+        <div class="transfer">乗継：バンコク（約6時間30分）</div>
+        <div class="route-line"><div class="time">20:15</div><div class="place">バンコク（BKK）</div></div>
+        <div class="arrow">↓ 6E1054</div>
+        <div class="route-line"><div class="time">23:10</div><div class="place">ニューデリー（DEL）</div></div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-1" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day2 8/7 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">2日目</div>
+      <div class="date">8/7</div>
+      <div class="dow">金</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> ニューデリー → アテネ</div>
+        <div class="route-line"><div class="time">07:30</div><div class="place">ニューデリー（DEL）</div></div>
+        <div class="arrow">↓ 6E1901</div>
+        <div class="route-line"><div class="time">13:00</div><div class="place">アテネ（ATH）</div></div>
+      </div>
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> The Historical Center Studios（アテネ）</div>
+        <div class="stay-range">チェックイン 8/7 14:00 → チェックアウト 8/9 11:00</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-2" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day3 8/8 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">3日目</div>
+      <div class="date">8/8</div>
+      <div class="dow">土</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="location-tag">📍 アテネ滞在</div>
+      <div class="plain-day">The Historical Center Studios に宿泊中</div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-3" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day4 8/9 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">4日目</div>
+      <div class="date">8/9</div>
+      <div class="dow">日</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> The Historical Center Studios チェックアウト</div>
+        <div class="stay-range">11:00</div>
+      </div>
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> アテネ → サントリーニ</div>
+        <div class="route-line"><div class="time">16:30</div><div class="place">アテネ国際空港</div></div>
+        <div class="arrow">↓ GQ352（スカイ・エクスプレス）</div>
+        <div class="route-line"><div class="time">17:25</div><div class="place">サントリーニ（ティラ）空港</div></div>
+      </div>
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Apollo Rooms（ペリッサ／サントリーニ）</div>
+        <div class="stay-range">8/9 〜 8/11・¥21,880</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-4" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day5 8/10 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">5日目</div>
+      <div class="date">8/10</div>
+      <div class="dow">月</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="location-tag">📍 サントリーニ滞在</div>
+      <div class="plain-day">Apollo Rooms に宿泊中</div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-5" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day6 8/11 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">6日目</div>
+      <div class="date">8/11</div>
+      <div class="dow">火</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Apollo Rooms チェックアウト</div>
+      </div>
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> サントリーニ → アテネ → イスタンブール</div>
+        <div class="route-line"><div class="time">15:05</div><div class="place">サントリーニ（ティラ）空港</div></div>
+        <div class="arrow">↓ A3367（エーゲ航空）</div>
+        <div class="route-line"><div class="time">15:55</div><div class="place">アテネ国際空港</div></div>
+        <div class="transfer">乗継：アテネ（2時間30分・スルーバゲージ）</div>
+        <div class="route-line"><div class="time">18:25</div><div class="place">アテネ国際空港</div></div>
+        <div class="arrow">↓ A3994（エーゲ航空）</div>
+        <div class="route-line"><div class="time">19:55</div><div class="place">イスタンブール空港</div></div>
+      </div>
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Gafa Garden Hostel & Apartments（イスタンブール）</div>
+        <div class="stay-range">8/11 〜 8/13・2部屋</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-6" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day7 8/12 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">7日目</div>
+      <div class="date">8/12</div>
+      <div class="dow">水</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="location-tag">📍 イスタンブール滞在</div>
+      <div class="plain-day">Gafa Garden Hostel & Apartments に宿泊中</div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-7" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day8 8/13 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">8日目</div>
+      <div class="date">8/13</div>
+      <div class="dow">木</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Gafa Garden Hostel & Apartments チェックアウト</div>
+      </div>
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> イスタンブール → ネヴシェヒル（カッパドキア）</div>
+        <div class="route-line"><div class="time">07:45</div><div class="place">イスタンブール（SAW）<div class="airport">サビハ・ギョクチェン国際空港</div></div></div>
+        <div class="arrow">↓ VF3268（AJet）・1時間15分</div>
+        <div class="route-line"><div class="time">09:00</div><div class="place">ネヴシェヒル（NAV）<div class="airport">ネヴシェヒル・カッパドキア空港</div></div></div>
+      </div>
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Sara Cave Cappadocia（ギョレメ／カッパドキア）</div>
+        <div class="stay-range">8/13 〜 8/14・¥6,389</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-8" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day9 8/14 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">9日目</div>
+      <div class="date">8/14</div>
+      <div class="dow">金</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Sara Cave Cappadocia チェックアウト</div>
+      </div>
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> ネヴシェヒル → イスタンブール</div>
+        <div class="route-line"><div class="time">20:00</div><div class="place">ネヴシェヒル・カッパドキア空港</div></div>
+        <div class="arrow">↓ VF5269（AJet）</div>
+        <div class="route-line"><div class="time">21:30</div><div class="place">サビハ・ギョクチェン国際空港</div></div>
+      </div>
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Airport See Viem Apartment（イスタンブール）</div>
+        <div class="stay-range">チェックイン 8/14 12:00 → チェックアウト 8/15 13:00</div>
+        <div class="meta">※予約上のチェックイン時刻は12:00ですが、この日の到着便は21:30着のため、実際のチェックインはフライト到着後になります。</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-9" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day10 8/15 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">10日目</div>
+      <div class="date">8/15</div>
+      <div class="dow">土</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card hotel">
+        <div class="card-top"><span class="badge hotel">HOTEL</span> Airport See Viem Apartment チェックアウト</div>
+        <div class="stay-range">13:00</div>
+      </div>
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> イスタンブール → 北京</div>
+        <div class="route-line"><div class="time">14:55</div><div class="place">イスタンブール空港</div></div>
+        <div class="arrow">↓ CA860（中国国際航空）</div>
+        <div class="route-line"><div class="time">05:20<br><span style="font-weight:400;font-size:0.75rem;">（翌8/16）</span></div><div class="place">北京首都国際空港 T3</div></div>
+        <div class="transfer">乗継：北京首都国際空港 T3（3時間20分・スルーバゲージ）</div>
+      </div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-10" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Day11 8/16 -->
+  <div class="day">
+    <div class="day-marker">
+      <div class="num">11日目</div>
+      <div class="date">8/16</div>
+      <div class="dow">日</div>
+    </div>
+    <div class="day-line"></div>
+    <div class="day-body">
+      <div class="card flight">
+        <div class="card-top"><span class="badge flight">FLIGHT</span> 北京 → ソウル → 東京</div>
+        <div class="route-line"><div class="time">08:40</div><div class="place">北京首都国際空港 T3</div></div>
+        <div class="arrow">↓ CA123（中国国際航空）</div>
+        <div class="route-line"><div class="time">11:35</div><div class="place">仁川国際空港 T1</div></div>
+        <div class="transfer">乗継：仁川国際空港 T2（4時間40分・スルーバゲージ不可の場合あり／要確認）</div>
+        <div class="route-line"><div class="time">16:15</div><div class="place">仁川国際空港 T2</div></div>
+        <div class="arrow">↓ BX166（エアプサン）</div>
+        <div class="route-line"><div class="time">18:55</div><div class="place">成田国際空港 T1</div></div>
+      </div>
+      <div class="location-tag" style="margin-top:14px;">🏠 帰国</div>
+      <details class="day-note">
+        <summary>📝 メモを追加</summary>
+        <textarea id="daynote-11" placeholder="この日のメモ…"></textarea>
+      </details>
+    </div>
+  </div>
+
+</main>
+
+<section class="notes-section">
+  <h2>✅ やることリスト</h2>
+  <div class="hint">チェックすると完了扱いになります。追加・削除も可能です。内容はこのブラウザに自動保存されます。</div>
+  <div class="todo-block">
+    <div class="todo-add-row">
+      <input type="text" id="todo-input" placeholder="やることを追加…">
+      <button id="todo-add" type="button">追加</button>
+    </div>
+    <ul id="todo-list" class="todo-list"></ul>
+  </div>
+</section>
+
+<section class="notes-section">
+  <h2>📝 行きたい場所メモ</h2>
+  <div class="hint">エリアごとに気になるスポット・お店・体験などを自由に書き込めます。内容はこのブラウザに自動保存されます（別の端末・ブラウザからは見られません）。</div>
+  <div class="notes-grid">
+    <div class="note-block">
+      <label>アテネ</label>
+      <textarea id="note-athens" placeholder="例）アクロポリス、プラカ地区のタベルナ…"></textarea>
+    </div>
+    <div class="note-block">
+      <label>サントリーニ</label>
+      <textarea id="note-santorini" placeholder="例）イアの夕日スポット、ワイナリー…"></textarea>
+    </div>
+    <div class="note-block">
+      <label>イスタンブール</label>
+      <textarea id="note-istanbul" placeholder="例）グランドバザール、ボスポラス海峡クルーズ…"></textarea>
+    </div>
+    <div class="note-block">
+      <label>カッパドキア</label>
+      <textarea id="note-cappadocia" placeholder="例）熱気球ツアー、ギョレメ野外博物館…"></textarea>
+    </div>
+    <div class="note-block" style="grid-column:1 / -1;">
+      <label>その他・買い物リストなど</label>
+      <textarea id="note-other" placeholder="自由にどうぞ"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="notes-section">
+  <h2>🏛 見どころ Best5</h2>
+  <div class="hint">「歴史・地理・民族を理解したい」「自然を楽しみたい」というテーマで、エリアごとに観光のBest5をまとめました。人気スポットは特に混みやすいので、事前予約・下調べをおすすめします。グルメのおすすめは「食」タブをご覧ください。</div>
+
+  <details class="reco-area" open>
+    <summary>🇬🇷 アテネ</summary>
+    <ol class="reco-list">
+      <li><strong>アクロポリス＆パルテノン神殿</strong><span>古代ギリシャ文明の象徴。民主主義発祥の丘を歩く。</span></li>
+      <li><strong>アクロポリス博物館</strong><span>出土品とともに、当時の暮らしや歴史的背景を深く学べる。</span></li>
+      <li><strong>古代アゴラ</strong><span>ソクラテスも歩いた民主主義誕生の広場跡。</span></li>
+      <li><strong>プラカ＆アナフィオティカ地区</strong><span>キクラデス諸島風の白壁の路地が残る旧市街。庶民の暮らしを感じられる。</span></li>
+      <li><strong>リカベトス丘</strong><span>アテネ随一の展望スポット。街とアッティカ地方の地形を一望できる。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🇬🇷 サントリーニ</summary>
+    <ol class="reco-list">
+      <li><strong>イアの夕日とカルデラ</strong><span>火山カルデラが生んだ絶景。世界的に有名な夕日スポット。</span></li>
+      <li><strong>アクロティリ遺跡</strong><span>「エーゲ海のポンペイ」と呼ばれる、噴火で埋もれたミノア文明の遺跡。</span></li>
+      <li><strong>フィラ〜イアのカルデラ沿いハイキング</strong><span>断崖と海が織りなす地形を実際に歩いて体感できる。</span></li>
+      <li><strong>レッドビーチ</strong><span>火山性の赤い断崖が広がる、地質の面白さを感じるビーチ。</span></li>
+      <li><strong>ピルゴス村</strong><span>伝統的なキクラデス様式の村。素朴な島の暮らしと眺望を楽しめる。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🇹🇷 イスタンブール</summary>
+    <ol class="reco-list">
+      <li><strong>アヤソフィア</strong><span>ビザンツ帝国からオスマン帝国へ。宗教と歴史が幾重にも重なる象徴的建築。</span></li>
+      <li><strong>トプカプ宮殿</strong><span>オスマン帝国の栄華を今に伝える旧王宮。</span></li>
+      <li><strong>ブルーモスク（スルタンアフメト・ジャーミィ）</strong><span>イスラム建築の傑作。荘厳な内部装飾も見どころ。</span></li>
+      <li><strong>グランドバザール</strong><span>東西交易の歴史が息づく世界最大級の屋根付き市場。</span></li>
+      <li><strong>ボスポラス海峡クルーズ</strong><span>アジアとヨーロッパを分ける海峡を船から。地理を体感できる。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🎈 カッパドキア</summary>
+    <ol class="reco-list">
+      <li><strong>熱気球ツアー（早朝）</strong><span>奇岩群「妖精の煙突」を一望する、カッパドキアを象徴する体験。</span></li>
+      <li><strong>ギョレメ野外博物館</strong><span>ビザンツ時代の洞窟教会とフレスコ画が残る世界遺産。</span></li>
+      <li><strong>地下都市（デリンクユ／カイマクル）</strong><span>迫害を逃れたキリスト教徒が築いた広大な地下都市。歴史と地質の両方を体感。</span></li>
+      <li><strong>ウチヒサール城</strong><span>カッパドキア最高地点。奇岩地帯全体の地形を一望できる。</span></li>
+      <li><strong>ラブバレー／ピジョンバレー・ハイキング</strong><span>独特な奇岩地帯を歩いて自然を体感できるハイキングコース。</span></li>
+    </ol>
+  </details>
+</section>
+
+</div><!-- /#tab-itinerary -->
+
+<div id="tab-geography" class="tab-panel">
+<section class="notes-section" style="margin-top:24px;">
+  <h2>🗺 地理でみる今回の旅</h2>
+  <div class="hint">ギリシャとトルコはエーゲ海を挟んで隣り合っています。今回は「ギリシャ本土 → エーゲ海の火山島 → ヨーロッパとアジアの境目 → トルコ中央の高原」と、地形も気候もまったく違う4つの土地をめぐります。</div>
+
+  <div class="map-wrap">
+    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ギリシャとトルコにおける今回の訪問地の位置関係を示す模式図">
+      <rect x="0" y="0" width="640" height="420" fill="#dbeaef"/>
+      <g fill="#e6dcc4" stroke="#c9b98f" stroke-width="1.5">
+        <ellipse cx="155" cy="180" rx="100" ry="95"/>
+        <ellipse cx="195" cy="373" rx="110" ry="22"/>
+      </g>
+      <g fill="#ead9c4" stroke="#c9a97e" stroke-width="1.5">
+        <ellipse cx="460" cy="187" rx="165" ry="140"/>
+      </g>
+      <ellipse cx="230" cy="309" rx="9" ry="6" fill="#e6dcc4" stroke="#c9b98f" stroke-width="1"/>
+      <text x="270" y="100" class="map-sea">エーゲ海</text>
+      <text x="350" y="405" class="map-sea">地中海</text>
+      <text x="470" y="30" class="map-sea">黒海</text>
+      <text x="110" y="150" class="map-country">ギリシャ</text>
+      <text x="460" y="150" class="map-country">トルコ</text>
+      <polyline points="168,234 230,309 355,93 563,204" fill="none" stroke="#2e6f6b" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.8"/>
+      <g class="map-pin">
+        <circle cx="168" cy="234" r="7"/>
+        <text x="168" y="220">アテネ</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="230" cy="309" r="7"/>
+        <text x="230" y="333">サントリーニ</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="355" cy="93" r="7"/>
+        <text x="355" y="79">イスタンブール</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="563" cy="204" r="7"/>
+        <text x="563" y="190">カッパドキア</text>
+      </g>
+    </svg>
+    <div class="map-caption">※ 位置関係を大まかに示した模式図です（正確な縮尺・海岸線ではありません）</div>
+  </div>
+
+  <div class="geo-flow">
+    <div class="geo-step"><div class="geo-title">アテネ</div><div class="geo-sub">ギリシャ本土／アッティカ地方</div></div>
+    <div class="geo-arrow">→ エーゲ海 →</div>
+    <div class="geo-step"><div class="geo-title">サントリーニ</div><div class="geo-sub">キクラデス諸島の火山島</div></div>
+    <div class="geo-arrow">→ エーゲ海 →</div>
+    <div class="geo-step"><div class="geo-title">イスタンブール</div><div class="geo-sub">ヨーロッパ⇄アジア／ボスポラス海峡</div></div>
+    <div class="geo-arrow">→ アナトリア高原 →</div>
+    <div class="geo-step"><div class="geo-title">カッパドキア</div><div class="geo-sub">トルコ中央部の内陸高原</div></div>
+  </div>
+
+  <div class="info-block">
+    <h3>📍 アテネ（アッティカ地方）</h3>
+    <p>ギリシャ本土南部、アッティカ半島に位置する首都。地中海性気候で、夏は乾燥して暑い。市街は「アクロポリス（高い場所にある都市、の意）」と呼ばれる石灰岩の丘を中心に広がり、リカベトス丘など複数の丘陵が街を囲む。南のエーゲ海に面したピレウス港を外港として持ち、古代から海洋交易の拠点だった。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 サントリーニ（キクラデス諸島）</h3>
+    <p>エーゲ海中央部、キクラデス諸島の最南端に浮かぶ島。三日月のような特徴的な地形は、紀元前1600年頃に起きた巨大噴火（テラ噴火）でカルデラ（火口）の一部が海に沈んでできたもの。今も断崖に幾重にも重なる地層として噴火の痕跡が見え、地質学的にも珍しい島。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 イスタンブール（ボスポラス海峡）</h3>
+    <p>アジア大陸とヨーロッパ大陸の両方にまたがる、世界でも珍しい都市。幅約700m〜3kmのボスポラス海峡が二つの大陸を隔て、北の黒海と南のマルマラ海（さらにダーダネルス海峡を経て地中海）を結ぶ。この海峡を押さえられることこそが、古代から現代までこの都市が繁栄し続けてきた最大の理由。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 カッパドキア（中央アナトリア高原）</h3>
+    <p>トルコ中央部、標高1000m前後のアナトリア高原に位置する内陸エリア。周辺の火山（エルジエス山など）が噴出した火山灰や溶岩が積み重なってできた柔らかい凝灰岩の大地が、長い年月の風雨で削られ、「妖精の煙突」と呼ばれる無数の奇岩地形をつくり出した。海から遠く、夏は乾燥して暑く、冬は雪も降る大陸性気候。</p>
+  </div>
+</section>
+</div><!-- /#tab-geography -->
+
+<div id="tab-history" class="tab-panel">
+<section class="notes-section" style="margin-top:24px;">
+  <h2>📜 歴史でみる今回の旅</h2>
+  <div class="hint">ギリシャとトルコは、古代から幾度も歴史が交差してきました。ローマ帝国が東西に分裂した後、この一帯はギリシャ語圏の「ビザンツ帝国」の版図となり、のちにオスマン帝国（トルコ）に取って代わられます。1923年にはギリシャ・トルコ間で住民交換が行われ、現在の両国のかたちが定まりました。今回訪れる4つの土地は、それぞれ異なる時代の"主役"でもあります。</div>
+
+  <div class="map-wrap">
+    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="今回訪れる4つの土地の位置関係を示す模式図">
+      <rect x="0" y="0" width="640" height="420" fill="#dbeaef"/>
+      <g fill="#e6dcc4" stroke="#c9b98f" stroke-width="1.5">
+        <ellipse cx="155" cy="180" rx="100" ry="95"/>
+        <ellipse cx="195" cy="373" rx="110" ry="22"/>
+      </g>
+      <g fill="#ead9c4" stroke="#c9a97e" stroke-width="1.5">
+        <ellipse cx="460" cy="187" rx="165" ry="140"/>
+      </g>
+      <ellipse cx="230" cy="309" rx="9" ry="6" fill="#e6dcc4" stroke="#c9b98f" stroke-width="1"/>
+      <text x="270" y="100" class="map-sea">エーゲ海</text>
+      <text x="350" y="405" class="map-sea">地中海</text>
+      <text x="470" y="30" class="map-sea">黒海</text>
+      <text x="110" y="150" class="map-country">ギリシャ</text>
+      <text x="460" y="150" class="map-country">トルコ</text>
+      <polyline points="168,234 230,309 355,93 563,204" fill="none" stroke="#2e6f6b" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.8"/>
+      <g class="map-pin">
+        <circle cx="168" cy="234" r="7"/>
+        <text x="168" y="220">アテネ</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="230" cy="309" r="7"/>
+        <text x="230" y="333">サントリーニ</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="355" cy="93" r="7"/>
+        <text x="355" y="79">イスタンブール</text>
+      </g>
+      <g class="map-pin">
+        <circle cx="563" cy="204" r="7"/>
+        <text x="563" y="190">カッパドキア</text>
+      </g>
+    </svg>
+    <div class="map-caption">※ 位置関係を大まかに示した模式図です（正確な縮尺・海岸線ではありません）</div>
+  </div>
+
+  <div class="info-block">
+    <h3>📍 アテネ — 古代ギリシャの黄金時代</h3>
+    <p>紀元前5世紀、ペリクレスの時代に民主政が花開き、パルテノン神殿をはじめとする建築群が築かれた。ペルシア戦争やペロポネソス戦争を経て、その後マケドニア、ローマ、ビザンツ、オスマン帝国の支配を経験。1821年の独立戦争を経て、近代ギリシャが誕生した。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 サントリーニ — ミノア文明と"消えた文明"</h3>
+    <p>紀元前1600年頃、島の南部アクロティリには青銅器時代のミノア文明の高度な都市が栄えていた。テラ噴火により一夜にして火山灰の下に埋もれ、「エーゲ海のポンペイ」と呼ばれる。この壊滅的な噴火が、伝説の"アトランティス"のモデルになったという説もある。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 イスタンブール — ビザンツからオスマンへ</h3>
+    <p>330年、ローマ皇帝コンスタンティヌスがこの地に遷都し「コンスタンティノープル」と改名。以後1000年以上、ビザンツ（東ローマ）帝国の首都として栄え、537年にはアヤソフィアが建設された。1453年、オスマン帝国のメフメト2世がこれを攻略し、イスラム世界の中心地「イスタンブール」となる。第一次大戦後の1923年にトルコ共和国が成立し首都はアンカラへ移ったが、イスタンブールは今も経済・文化の中心地であり続けている。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 カッパドキア — 隠れて信仰を守った土地</h3>
+    <p>ヒッタイト帝国（紀元前2000〜1200年頃）の時代から人が住んでいた記録が残る。ローマ帝国時代の迫害を逃れたキリスト教徒たちが、柔らかい凝灰岩をくり抜いて洞窟教会や地下都市（デリンクユなど）を築いた。ビザンツ時代にはフレスコ画で飾られた教会が数多く作られ、ギョレメ野外博物館に今も残る。のちにセルジューク朝・オスマン帝国期にトルコ系住民が定住し、1923年の住民交換までギリシャ系住民も多く暮らしていた。</p>
+  </div>
+</section>
+</div><!-- /#tab-history -->
+
+<div id="tab-food" class="tab-panel">
+<section class="notes-section" style="margin-top:24px;">
+  <h2>🍽 食でみる今回の旅</h2>
+  <div class="hint">ギリシャ料理とトルコ料理は、オリーブオイル・ヨーグルト・ナス・羊肉など共通する食材が多く、これはかつて同じオスマン帝国の食文化圏にあった名残でもあります。一方でギリシャは地中海らしい魚介とハーブ、トルコはケバブやスパイス、濃厚なお菓子など、それぞれ独自の個性も強く持っています。</div>
+
+  <div class="info-block">
+    <h3>📍 アテネ／ギリシャ料理の基本</h3>
+    <p>タベルナ（大衆食堂）でオリーブオイルをふんだんに使った家庭料理を楽しむのが基本スタイル。ムサカ（ナスの重ね焼き）、スブラキ（串焼き）、ホリアティキ（田舎風サラダ）、ザジキ（ヨーグルトソース）などが定番。食後にはウーゾ（アニス風味の蒸留酒）を楽しむ人も多い。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 サントリーニ／島ならではの味</h3>
+    <p>火山性の土壌と強い風、少ない雨という厳しい環境が、独特の農産物を育てる。小粒で甘みの強い「サントリーニ・トマト」、島特産の黄色いえんどう豆のペースト「ファヴァ」、そしてブドウの木を地面近くで籠状に編む独自の仕立て（クルーラ）で育てる白ブドウ品種アシルティコから造られる白ワインが名物。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 イスタンブール／トルコ料理の多彩さ</h3>
+    <p>多民族・多文化が交わってきた都市らしく、食文化も多彩。朝食（カフヴァルトゥ）に何皿もの小皿を並べる文化、濃く甘いトルコ・チャイやコーヒー（トルココーヒーはユネスコ無形文化遺産）、多種多様なケバブ、屋台のサバサンド（バルック・エキメッキ）、バクラヴァなどの濃厚な甘いお菓子まで幅広い。</p>
+  </div>
+  <div class="info-block">
+    <h3>📍 カッパドキア／地元の味</h3>
+    <p>洞窟レストランで供される名物「テスティ・ケバブ」は、素焼きの壺に肉と野菜を入れて密閉し、じっくり火にかけて仕上げる郷土料理。乾燥した気候を活かしたドライフルーツ（アプリコットなど）も名産。近年は火山性土壌を活かしたワイン産地としても注目されており、ヒッタイト時代から続くとも言われるブドウ栽培の歴史を持つ。</p>
+  </div>
+
+  <h2 style="margin-top:28px;">🍴 レストラン Best5</h2>
+  <div class="hint">エリアごとのおすすめレストラン。人気店は特に混みやすいので、事前予約・下調べをおすすめします。</div>
+
+  <details class="reco-area" open>
+    <summary>🇬🇷 アテネ</summary>
+    <ol class="reco-list">
+      <li><strong>Geros Tou Moria</strong>（プラカ）<span>伝統的なギリシャ料理店。毎晩ライブ演奏とダンスがあり、ムサカやラム料理が名物。</span></li>
+      <li><strong>The Old Tavern of Psarras</strong>（プラカ）<span>1898年創業。新鮮な魚介とラム肉が自慢の、ロマンチックな老舗タベルナ。</span></li>
+      <li><strong>O Thanasis</strong>（モナスティラキ）<span>1965年創業の肉料理専門店。サガナキ（チーズ焼き）とギリシャサラダが人気。</span></li>
+      <li><strong>To Mavro Provato</strong>（パンクラティ）<span>クレタ島やマケドニアなど、ギリシャ各地の郷土料理が味わえる。</span></li>
+      <li><strong>Atlantikos</strong>（プシリ）<span>新鮮なシーフードが自慢。カラント添えの白身魚のソテーが名物。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🇬🇷 サントリーニ</summary>
+    <ol class="reco-list">
+      <li><strong>Metaxi Mas</strong>（エクソ・ゴニア）<span>島内屈指の名店。クレタ島とサントリーニの郷土料理。夏は1週間前の予約推奨、現金メインなので注意。</span></li>
+      <li><strong>Naoussa</strong>（フィラ）<span>カルデラを望みながら本格的なギリシャ料理を楽しめる。</span></li>
+      <li><strong>Candouni</strong>（イア）<span>庭園でライブ音楽を聴きながら伝統的なギリシャ料理を。</span></li>
+      <li><strong>Ammoudi Fish Tavern</strong>（イア・アムディ港）<span>断崖下の小さな港にある、新鮮な魚介と海の景色が自慢の店。</span></li>
+      <li><strong>Lucky's Souvlaki</strong>（フィラ）<span>気軽に楽しめる名物ギロス。ランチにおすすめ。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🇹🇷 イスタンブール</summary>
+    <ol class="reco-list">
+      <li><strong>Pandeli</strong>（エミノニュ）<span>1901年創業、スパイスバザール上にあるオスマン宮廷料理の名店。</span></li>
+      <li><strong>Çiya Sofrası</strong>（カドキョイ）<span>アナトリア各地の郷土料理を再現。トルコの多民族的な食文化を体感できる。</span></li>
+      <li><strong>Kanaat Lokantası</strong>（ユスキュダル）<span>1933年創業の食堂。日替わり惣菜と家庭の味を手頃な価格で。</span></li>
+      <li><strong>Balıkçı Sabahattin</strong>（スルタンアフメット）<span>50年続く老舗の魚料理専門店。マルマラ海の新鮮な魚を使用。</span></li>
+      <li><strong>Hacı Abdullah</strong>（ベイオール）<span>1888年創業。オスマン菓子や伝統的なミルクプディングが名物。</span></li>
+    </ol>
+  </details>
+
+  <details class="reco-area">
+    <summary>🎈 カッパドキア</summary>
+    <ol class="reco-list">
+      <li><strong>Dibek Restaurant</strong>（ギョレメ）<span>オスマン様式の建物で名物テスティ・ケバブ（壺焼き）を。数時間前の予約が必要。</span></li>
+      <li><strong>Old Cappadocia Cafe & Restaurant</strong>（ギョレメ）<span>地元で長く愛される名店。壺焼きシチューが看板メニュー。</span></li>
+      <li><strong>Topdeck Cave Restaurant</strong>（ギョレメ）<span>洞窟の中で食事ができる、雰囲気抜群のレストラン。屋上テラスも。</span></li>
+      <li><strong>Sedef Restaurant</strong>（ギョレメ・野外博物館近く）<span>グリル料理から煮込みまで幅広いトルコ料理が楽しめる。</span></li>
+      <li><strong>Cappadocia Seraserli Turkish Home Cooking</strong>（ギョレメ）<span>家庭的なトルコの朝食・食事を提供。</span></li>
+    </ol>
+  </details>
+</section>
+</div><!-- /#tab-food -->
+
+<footer>
+  Trip.com発行のeチケット控え（4件）と、共有いただいたGoogle旅程・Booking.com・イスタンブール↔カッパドキア便のスクリーンショットをもとに作成しています。搭乗時刻・空港到着推奨時間などは必ず航空会社アプリ／予約サイトの最新情報もご確認ください。
+  <br><br>
+  グルメ情報の参考：
+  <a href="https://santorinidave.com/best-restaurants-athens" target="_blank" rel="noopener">Athens (Santorini Dave)</a>・
+  <a href="https://santorinidave.com/best-restaurants-santorini" target="_blank" rel="noopener">Santorini (Santorini Dave)</a>・
+  <a href="https://bestbiteguide.com/best/best-restaurants-in-istanbul-2026-ultimate-food-guide" target="_blank" rel="noopener">Istanbul (Best Bite Guide)</a>・
+  <a href="https://visitcappadocia.net/en/blog/best-restaurants-in-goreme-where-to-eat-in-cappadocia" target="_blank" rel="noopener">Cappadocia (Visit Cappadocia)</a>
+</footer>
+
+<script>
+(function(){
+  // ---- 行きたい場所メモ：localStorageに自動保存 ----
+  var noteIds = ['note-athens','note-santorini','note-istanbul','note-cappadocia','note-other'];
+  noteIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var saved = localStorage.getItem('trip2026_' + id);
+    if(saved !== null) el.value = saved;
+    el.addEventListener('input', function(){
+      localStorage.setItem('trip2026_' + id, el.value);
+    });
+  });
+
+  // ---- 日付ごとのメモ：localStorageに自動保存 ----
+  var dayNoteIds = [];
+  for (var d = 1; d <= 11; d++) { dayNoteIds.push('daynote-' + d); }
+  dayNoteIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var saved = localStorage.getItem('trip2026_' + id);
+    if(saved !== null){
+      el.value = saved;
+      if(saved.trim() !== ''){
+        var details = el.closest('details');
+        if(details) details.open = true;
+      }
+    }
+    el.addEventListener('input', function(){
+      localStorage.setItem('trip2026_' + id, el.value);
+    });
+  });
+
+  // ---- やることリスト ----
+  var defaultTodos = [
+    { text: 'アテネ空港（ATH）→ The Historical Center Studios への移動手段を確認（タクシー／メトロ）', done: false },
+    { text: 'サントリーニ空港 → Apollo Rooms（ペリッサ）への移動手段を確認', done: false },
+    { text: 'サントリーニ発の便（GQ352）は受託手荷物なし。機内持込サイズ・重量に収まるようパッキング', done: false },
+    { text: 'イスタンブール空港（SAW）→ Gafa Garden Hostel & Apartments への移動手段を確認', done: false },
+    { text: 'ネヴシェヒル空港 → Sara Cave Cappadocia の送迎有無をホテルに確認', done: false },
+    { text: '8/14 21:30頃イスタンブール到着後、深夜のAirport See Viem Apartmentまでの移動手段を確認', done: false },
+    { text: '8/16 仁川空港乗継：スルーバゲージ不可の場合ありのため、預け荷物の再チェックインが必要か確認', done: false },
+    { text: '各国際線は空港到着推奨時間（2〜3時間前）を各航空券の重要事項で再確認', done: false },
+    { text: '現地SIM／eSIMの準備', done: false },
+    { text: '海外旅行保険の加入・証書の準備', done: false }
+  ];
+
+  var todoKey = 'trip2026_todos';
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem(todoKey)); } catch(e) { stored = null; }
+  var todos = (stored && stored.length) ? stored : defaultTodos;
+
+  var listEl = document.getElementById('todo-list');
+  var inputEl = document.getElementById('todo-input');
+  var addBtn = document.getElementById('todo-add');
+
+  function saveTodos(){
+    localStorage.setItem(todoKey, JSON.stringify(todos));
+  }
+
+  function render(){
+    listEl.innerHTML = '';
+    todos.forEach(function(item, idx){
+      var li = document.createElement('li');
+      li.className = 'todo-item' + (item.done ? ' done' : '');
+
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !!item.done;
+      checkbox.addEventListener('change', function(){
+        item.done = checkbox.checked;
+        saveTodos();
+        render();
+      });
+
+      var span = document.createElement('span');
+      span.className = 'todo-text';
+      span.textContent = item.text;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'todo-del';
+      del.textContent = '✕';
+      del.addEventListener('click', function(){
+        todos.splice(idx, 1);
+        saveTodos();
+        render();
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(del);
+      listEl.appendChild(li);
+    });
+  }
+
+  function addTodo(){
+    var val = inputEl.value.trim();
+    if(!val) return;
+    todos.push({ text: val, done: false });
+    inputEl.value = '';
+    saveTodos();
+    render();
+  }
+
+  addBtn.addEventListener('click', addTodo);
+  inputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ addTodo(); }
+  });
+
+  render();
+
+  // ---- タブ切り替え ----
+  var tabKey = 'trip2026_active_tab';
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var tabPanels = document.querySelectorAll('.tab-panel');
+
+  function activateTab(name){
+    tabBtns.forEach(function(btn){
+      btn.classList.toggle('active', btn.dataset.tab === name);
+    });
+    tabPanels.forEach(function(panel){
+      panel.classList.toggle('active', panel.id === 'tab-' + name);
+    });
+    localStorage.setItem(tabKey, name);
+  }
+
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activateTab(btn.dataset.tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  var savedTab = localStorage.getItem(tabKey);
+  var validTabs = ['itinerary','geography','history','food'];
+  activateTab(validTabs.indexOf(savedTab) !== -1 ? savedTab : 'itinerary');
+})();
+</script>
+
+</body>
+</html>
