@@ -578,6 +578,69 @@
     font-size:0.8rem;
     margin-top:2px;
   }
+
+  .book-chapter{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:4px 16px 14px;
+    margin-bottom:12px;
+  }
+  .book-chapter summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:0.98rem;
+    padding:13px 0;
+    list-style:none;
+  }
+  .book-chapter summary::-webkit-details-marker{ display:none; }
+  .book-chapter summary::before{
+    content:"▸ ";
+    color:var(--accent);
+  }
+  .book-chapter[open] summary::before{
+    content:"▾ ";
+  }
+  .book-sub h4{
+    font-size:0.82rem;
+    margin:14px 0 6px;
+    color:var(--accent);
+    letter-spacing:0.02em;
+  }
+  .book-sub:first-of-type h4{ margin-top:2px; }
+  .book-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.82rem;
+  }
+  .book-table tr{ border-bottom:1px solid var(--line); }
+  .book-table tr:last-child{ border-bottom:none; }
+  .book-table td{
+    padding:6px 4px;
+    vertical-align:top;
+  }
+  .book-table td:first-child{
+    white-space:nowrap;
+    font-weight:700;
+    color:var(--accent);
+    padding-right:12px;
+  }
+  .book-people, .book-terms{
+    margin:0;
+    padding-left:18px;
+    font-size:0.85rem;
+  }
+  .book-people li, .book-terms li{
+    margin-bottom:7px;
+  }
+  .book-see{
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:0.84rem;
+    margin-top:14px;
+    line-height:1.55;
+  }
 </style>
 </head>
 <body>
@@ -595,6 +658,7 @@
   <button class="tab-btn" data-tab="geography" type="button">地理</button>
   <button class="tab-btn" data-tab="history" type="button">歴史</button>
   <button class="tab-btn" data-tab="food" type="button">食</button>
+  <button class="tab-btn" data-tab="book" type="button">参考書</button>
 </nav>
 
 <div id="tab-itinerary" class="tab-panel">
@@ -1219,6 +1283,191 @@
 </section>
 </div><!-- /#tab-food -->
 
+<div id="tab-book" class="tab-panel">
+<section class="notes-section" style="margin-top:24px;">
+  <h2>📖 今回の旅専用 参考書</h2>
+  <div class="hint">「地理」「歴史」タブの要約や「出発前の予習リンク」をベースに、今回訪れる4つの土地だけに絞って年表・主要人物・キーワードをまとめた、この旅のための小さな教科書です。現地で「あ、これ知ってる」となる瞬間を増やすために、行きの機内などで目を通してみてください。</div>
+
+  <details class="book-chapter" open>
+    <summary>第1章　古代ギリシャの黄金時代 — アテネ</summary>
+    <div class="book-sub">
+      <h4>年表</h4>
+      <table class="book-table">
+        <tr><td>前508年頃</td><td>クレイステネスの改革。民主政の基礎が築かれる</td></tr>
+        <tr><td>前490年</td><td>マラトンの戦い（対ペルシア）</td></tr>
+        <tr><td>前480年</td><td>サラミスの海戦。テミストクレスの海軍がペルシアを撃退</td></tr>
+        <tr><td>前461〜429年</td><td>ペリクレスの時代。アテネの黄金期</td></tr>
+        <tr><td>前447〜438年</td><td>パルテノン神殿の建設</td></tr>
+        <tr><td>前431〜404年</td><td>ペロポネソス戦争（対スパルタ）</td></tr>
+        <tr><td>前399年</td><td>ソクラテスが処刑される</td></tr>
+      </table>
+    </div>
+    <div class="book-sub">
+      <h4>主要人物</h4>
+      <ul class="book-people">
+        <li><strong>クレイステネス</strong> — 「民主政の父」と呼ばれる政治改革者</li>
+        <li><strong>テミストクレス</strong> — 海軍を強化しサラミスでペルシアを撃退した将軍</li>
+        <li><strong>ペリクレス</strong> — アテネ黄金期を主導し、パルテノン神殿の建設を指揮</li>
+        <li><strong>ソクラテス</strong> — 街角で問答を続けた哲学者。政治批判の疑いで処刑された</li>
+      </ul>
+    </div>
+    <div class="book-sub">
+      <h4>キーワード</h4>
+      <ul class="book-terms">
+        <li><strong>ポリス</strong> — 古代ギリシャの都市国家。アテネもその一つ</li>
+        <li><strong>民主政（デモクラシー）</strong> — 成人男性市民が直接政治に参加する制度。現代民主主義の起源とされる</li>
+        <li><strong>建築様式</strong> — ドーリア式（太く簡素な柱、パルテノン神殿）／イオニア式（渦巻き装飾、エレクテイオン神殿）／コリント式（アカンサス模様、のちローマで流行）</li>
+      </ul>
+    </div>
+    <div class="book-see">🔍 現地で見るポイント：パルテノン神殿の柱をよく見ると装飾の少ない「ドーリア式」。柱にはわずかな膨らみ（エンタシス）があり、遠くから見ても真っすぐに見えるよう計算されている。</div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>第2章　消えた文明を訪ねて — サントリーニ</summary>
+    <div class="book-sub">
+      <h4>年表</h4>
+      <table class="book-table">
+        <tr><td>前3000年頃</td><td>エーゲ海文明（キクラデス文明）が始まる</td></tr>
+        <tr><td>前2000年頃〜</td><td>クレタ島でミノア文明が繁栄。テラ島（現サントリーニ）は交易拠点として発展</td></tr>
+        <tr><td>前1600年頃<br>（諸説あり）</td><td>テラ火山の大噴火。アクロティリの街が火山灰に埋没</td></tr>
+        <tr><td>前1450年頃</td><td>クレタ島のミノア文明が衰退（噴火との関連は研究者の間で今も議論中）</td></tr>
+        <tr><td>前360年頃</td><td>プラトンが対話篇でアトランティス伝説を記述</td></tr>
+        <tr><td>1967年</td><td>考古学者マリナトスがアクロティリ遺跡を発掘開始</td></tr>
+      </table>
+    </div>
+    <div class="book-sub">
+      <h4>主要人物・学説</h4>
+      <ul class="book-people">
+        <li><strong>スピリドン・マリナトス</strong> — アクロティリ遺跡を発掘したギリシャの考古学者。噴火とアトランティス伝説を結びつける説を提唱した</li>
+      </ul>
+    </div>
+    <div class="book-sub">
+      <h4>キーワード</h4>
+      <ul class="book-terms">
+        <li><strong>カルデラ</strong> — 噴火で山頂が陥没してできた大きな窪地。サントリーニの三日月形はこのカルデラの縁にあたる</li>
+        <li><strong>フレスコ画</strong> — アクロティリで発見された壁画。当時の暮らしや船・植物が色鮮やかに描かれている</li>
+        <li><strong>「エーゲ海のポンペイ」</strong> — 火山灰に埋もれ保存状態が良いことからこう呼ばれる。ただし人骨がほとんど見つかっておらず、噴火前に住民は避難したと考えられている</li>
+      </ul>
+    </div>
+    <div class="book-see">🔍 現地で見るポイント：アクロティリ遺跡は屋根付きの遺構内に当時の街並みがそのまま残る。イアやフィラの断崖に見える縞模様の地層は、噴火の噴出物が積み重なった跡。</div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>第3章　千年の都 — イスタンブール</summary>
+    <div class="book-sub">
+      <h4>年表</h4>
+      <table class="book-table">
+        <tr><td>330年</td><td>コンスタンティヌス帝が遷都し「コンスタンティノープル」と命名</td></tr>
+        <tr><td>395年</td><td>ローマ帝国が東西に分裂</td></tr>
+        <tr><td>537年</td><td>ユスティニアヌス帝のもとアヤソフィアが完成</td></tr>
+        <tr><td>1054年</td><td>東西教会の分裂（大シスマ）</td></tr>
+        <tr><td>1204年</td><td>第4回十字軍がコンスタンティノープルを占領</td></tr>
+        <tr><td>1453年</td><td>メフメト2世が攻略。ビザンツ帝国滅亡、アヤソフィアはモスクに</td></tr>
+        <tr><td>1520〜1566年</td><td>スレイマン1世（大帝）の時代。オスマン帝国が最盛期に</td></tr>
+        <tr><td>1923年</td><td>トルコ共和国成立。首都はアンカラへ、アタテュルクが初代大統領に</td></tr>
+        <tr><td>1935年</td><td>アヤソフィアが博物館として一般公開</td></tr>
+      </table>
+    </div>
+    <div class="book-sub">
+      <h4>主要人物</h4>
+      <ul class="book-people">
+        <li><strong>コンスタンティヌス帝</strong> — この地に遷都し、キリスト教を公認したローマ皇帝</li>
+        <li><strong>ユスティニアヌス帝</strong> — ビザンツ帝国の最盛期を築き、アヤソフィアを建設</li>
+        <li><strong>メフメト2世</strong> — 「征服者」の異名を持つオスマン帝国スルタン。コンスタンティノープルを攻略</li>
+        <li><strong>スレイマン1世</strong> — オスマン帝国の最盛期を築いた皇帝。トプカプ宮殿を拡充</li>
+        <li><strong>ムスタファ・ケマル・アタテュルク</strong> — トルコ共和国の建国者</li>
+      </ul>
+    </div>
+    <div class="book-sub">
+      <h4>キーワード</h4>
+      <ul class="book-terms">
+        <li><strong>ビザンツ帝国（東ローマ帝国）</strong> — ギリシャ語を公用語とした東方のローマ帝国。1000年以上続いた</li>
+        <li><strong>スルタン</strong> — オスマン帝国の君主の称号</li>
+        <li><strong>ハレム</strong> — スルタンの家族が暮らしたトプカプ宮殿内の私的な区域</li>
+        <li><strong>ミッレト制</strong> — オスマン帝国が非ムスリムの宗教共同体（ギリシャ正教徒、アルメニア教徒、ユダヤ教徒など）に一定の自治を認めた統治制度。イスタンブールの多民族性の背景</li>
+      </ul>
+    </div>
+    <div class="book-see">🔍 現地で見るポイント：アヤソフィアの内部では、キリスト教のモザイク画とイスラムの装飾（ミフラーブなど）が同じ空間に共存している。教会→モスク→博物館→モスクと使われ方が変わってきた歴史そのものが見える。</div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>第4章　岩と信仰の大地 — カッパドキア</summary>
+    <div class="book-sub">
+      <h4>年表</h4>
+      <table class="book-table">
+        <tr><td>前1600年頃<br>〜前1178年頃</td><td>ヒッタイト帝国が中央アナトリアを支配</td></tr>
+        <tr><td>前6世紀頃</td><td>ペルシア帝国の支配下に。「カッパドキア」の地名が定着（ペルシア語で「美しい馬の地」の意とされる）</td></tr>
+        <tr><td>4世紀</td><td>カイサリア（現カイセリ）出身の神学者たち「カッパドキアの3教父」が活躍</td></tr>
+        <tr><td>7〜10世紀</td><td>アラブの侵攻を逃れ、住民が地下都市・洞窟教会に避難</td></tr>
+        <tr><td>11世紀以降</td><td>セルジューク朝、のちオスマン帝国のトルコ系住民が定住</td></tr>
+        <tr><td>1923年</td><td>住民交換によりギリシャ系住民がギリシャへ移住</td></tr>
+      </table>
+    </div>
+    <div class="book-sub">
+      <h4>主要人物</h4>
+      <ul class="book-people">
+        <li><strong>カッパドキアの3教父</strong>（大バシレイオス／ナジアンゾスのグレゴリオス／ニュッサのグレゴリオス）— 4世紀の神学者たち。キリスト教の三位一体論の確立に大きな影響を与えた</li>
+      </ul>
+    </div>
+    <div class="book-sub">
+      <h4>キーワード</h4>
+      <ul class="book-terms">
+        <li><strong>凝灰岩（ぎょうかいがん）</strong> — 火山灰が固まってできた柔らかい岩石。加工しやすく教会や住居を掘るのに適していた</li>
+        <li><strong>地下都市</strong> — デリンクユなど、地下数十mにわたって作られた避難用の都市。教会・厩・貯蔵庫まで備える</li>
+        <li><strong>フレスコ画</strong> — ギョレメ野外博物館の洞窟教会に残るビザンツ時代のキリスト教絵画</li>
+      </ul>
+    </div>
+    <div class="book-see">🔍 現地で見るポイント：洞窟教会の壁のフレスコ画は、ビザンツ時代に信仰を守り続けた人々の記録。地下都市では換気孔や、外敵の侵入を防ぐための大きな石の扉に注目。</div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>補章　ギリシャとトルコ、ふたつの国のものがたり</summary>
+    <div class="book-sub">
+      <p style="margin:0;font-size:0.88rem;">ビザンツ帝国はギリシャ語を話す東ローマ帝国であり、いわば「中世のギリシャ」でもあった。1453年にオスマン帝国がこれを滅ぼしたことで、ギリシャ語圏の中心地はイスラム世界の中心地へと変わる。以後ギリシャは、1821年の独立戦争までオスマン帝国の支配下にあった。1923年のローザンヌ条約に基づく住民交換では、約120万人のギリシャ正教徒がトルコからギリシャへ、約40万人のムスリムがギリシャからトルコへ移住し、現在の両国の民族構成がほぼ確定した。今回訪れるカッパドキアにも、かつては多くのギリシャ系住民が暮らしていた。</p>
+    </div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>巻末　総合年表（4つの土地を横断）</summary>
+    <div class="book-sub">
+      <table class="book-table">
+        <tr><td>前1600年頃</td><td>🎈 ヒッタイト帝国が中央アナトリア（カッパドキア）を支配し始める</td></tr>
+        <tr><td>前1600年頃</td><td>🌋 テラ火山の大噴火。サントリーニのアクロティリが埋没</td></tr>
+        <tr><td>前508年頃</td><td>🏛 アテネでクレイステネスの改革（民主政の基礎）</td></tr>
+        <tr><td>前447〜438年</td><td>🏛 アテネでパルテノン神殿建設</td></tr>
+        <tr><td>330年</td><td>🕌 コンスタンティヌス帝がコンスタンティノープルに遷都</td></tr>
+        <tr><td>4世紀</td><td>🎈 カッパドキアの3教父が活躍</td></tr>
+        <tr><td>537年</td><td>🕌 アヤソフィア完成</td></tr>
+        <tr><td>7〜10世紀</td><td>🎈 カッパドキアで地下都市・洞窟教会が築かれる</td></tr>
+        <tr><td>1453年</td><td>🕌 オスマン帝国がコンスタンティノープルを攻略</td></tr>
+        <tr><td>1821年</td><td>🏛 ギリシャ独立戦争（〜1829年、近代ギリシャ誕生）</td></tr>
+        <tr><td>1923年</td><td>🕌🎈 トルコ共和国成立、ギリシャ・トルコ住民交換</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="book-chapter">
+    <summary>巻末　用語集</summary>
+    <div class="book-sub">
+      <ul class="book-terms">
+        <li><strong>ポリス</strong> — 古代ギリシャの都市国家</li>
+        <li><strong>民主政</strong> — 市民が直接政治に参加する制度。アテネが起源とされる</li>
+        <li><strong>カルデラ</strong> — 噴火で山頂が陥没してできた大きな窪地</li>
+        <li><strong>フレスコ画</strong> — 漆喰が乾く前に顔料で描く壁画技法。サントリーニやカッパドキアで多く見られる</li>
+        <li><strong>ビザンツ帝国</strong> — ギリシャ語圏の東ローマ帝国。首都はコンスタンティノープル</li>
+        <li><strong>スルタン</strong> — オスマン帝国の君主の称号</li>
+        <li><strong>ミッレト制</strong> — オスマン帝国の宗教共同体自治制度</li>
+        <li><strong>凝灰岩</strong> — 火山灰が固まった柔らかい岩石。カッパドキアの奇岩・洞窟の材料</li>
+        <li><strong>地下都市</strong> — 迫害を逃れるために築かれた地下の避難都市</li>
+        <li><strong>住民交換</strong> — 1923年、ローザンヌ条約に基づきギリシャ・トルコ間で行われた強制的な住民移動</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="hint" style="margin-top:16px;">より詳しく知りたいときは「歴史」タブの「🎓 出発前の予習リンク」の動画・サイトもあわせてどうぞ。</div>
+</section>
+</div><!-- /#tab-book -->
+
 <footer>
   Trip.com発行のeチケット控え（4件）と、共有いただいたGoogle旅程・Booking.com・イスタンブール↔カッパドキア便のスクリーンショットをもとに作成しています。搭乗時刻・空港到着推奨時間などは必ず航空会社アプリ／予約サイトの最新情報もご確認ください。
   <br><br>
@@ -1364,7 +1613,7 @@
   });
 
   var savedTab = localStorage.getItem(tabKey);
-  var validTabs = ['itinerary','geography','history','food'];
+  var validTabs = ['itinerary','geography','history','food','book'];
   activateTab(validTabs.indexOf(savedTab) !== -1 ? savedTab : 'itinerary');
 })();
 </script>
