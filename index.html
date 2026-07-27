@@ -306,6 +306,16 @@
     margin:0;
     padding:0;
   }
+  .packing-group{
+    margin-bottom:6px;
+  }
+  .packing-group h4{
+    font-size:0.8rem;
+    color:var(--accent);
+    margin:14px 0 2px;
+    letter-spacing:0.02em;
+  }
+  .packing-group:first-child h4{ margin-top:2px; }
   .todo-item{
     display:flex;
     align-items:flex-start;
@@ -949,6 +959,48 @@
 </main>
 
 <section class="notes-section">
+  <h2>🧳 忘れ物チェックリスト</h2>
+  <div class="hint">今回の旅程（気候・モスク見学時の服装マナー・手荷物ルールなど）をもとに用意しました。チェックすると完了扱いになります。追加・削除も可能で、内容はこのブラウザに自動保存されます。</div>
+  <div class="todo-block">
+    <div class="todo-add-row">
+      <input type="text" id="packing-input" placeholder="持ち物を追加…">
+      <button id="packing-add" type="button">追加</button>
+    </div>
+    <div id="packing-list"></div>
+  </div>
+</section>
+
+<section class="notes-section">
+  <h2>🌟 あったら便利リスト</h2>
+  <div class="hint">両替・SIM・夏のギリシャ／トルコ旅であると助かるものをまとめました。為替レートは日々変動するので、金額は出発前に最新のものを確認してください。</div>
+
+  <div class="info-block">
+    <h3>💱 両替の目安</h3>
+    <p>
+      ユーロ（ギリシャ）：目安として100〜150ユーロほど（2026年7月時点で1ユーロ≈186円、約18,600〜27,900円）を現金で持っておくと安心。タクシーやチップ、現金のみのタベルナ（Metaxi Masなど）で使える。<br><br>
+      トルコリラ（トルコ）：目安として2,000〜3,000リラほど（1リラ≈3.5円、約7,000〜10,500円）。トイレ利用料やバザールでの少額の買い物、チップに。<br><br>
+      主要な観光施設・レストラン・ホテルはカード払いが基本なので、現金は「カードが使えない場面用の少額」と考えればOK。両替は空港よりも市内の両替所やATM（クレジットカードでのキャッシング）の方がレートが良いことが多い。
+    </p>
+  </div>
+
+  <div class="info-block">
+    <h3>📶 SIM・eSIMについて</h3>
+    <p>
+      ギリシャはEU加盟国、トルコはEU非加盟国のため、「ヨーロッパ周遊」向けのeSIMプランの多くはトルコが対象外になっている。ギリシャ・トルコの両方をまたぐ今回の旅程では、両方をカバーするプラン（例：Airaloの「Eurolink」など）を選ぶか、国ごとに別のeSIMを用意する必要がある。<br><br>
+      ＜重要＞トルコの通信規制当局（BTK）が2025年7月から、Airalo・Holafly・Nomadなど主要な国際eSIM事業者のサイト・アプリをトルコ国内から閲覧できないようブロックしている。そのため<strong>トルコに入国してからeSIMを新規購入・チャージすることができない</strong>。必ず出発前、自宅などのWi-Fi環境でeSIMを購入・有効化しておくこと（一度有効化しておけば、現地では通常どおりローミングで使える）。
+    </p>
+  </div>
+
+  <div class="todo-block">
+    <div class="todo-add-row">
+      <input type="text" id="nice-input" placeholder="あったら便利なものを追加…">
+      <button id="nice-add" type="button">追加</button>
+    </div>
+    <ul id="nice-list" class="todo-list"></ul>
+  </div>
+</section>
+
+<section class="notes-section">
   <h2>✅ やることリスト</h2>
   <div class="hint">チェックすると完了扱いになります。追加・削除も可能です。内容はこのブラウザに自動保存されます。</div>
   <div class="todo-block">
@@ -1510,6 +1562,201 @@
       localStorage.setItem('trip2026_' + id, el.value);
     });
   });
+
+  // ---- 忘れ物チェックリスト ----
+  var defaultPacking = [
+    { category: '書類・お金', text: 'パスポート（残存有効期間を確認）', done: false },
+    { category: '書類・お金', text: '航空券・宿泊予約の控え（スマホ＋念のため紙でも）', done: false },
+    { category: '書類・お金', text: '海外旅行保険の証書', done: false },
+    { category: '書類・お金', text: '現金（ユーロ・トルコリラを少額ずつ／人気店には現金のみの店もあり）', done: false },
+    { category: '書類・お金', text: 'クレジットカード（海外利用設定・限度額の確認）', done: false },
+    { category: '機内・手荷物ルール対応', text: 'サントリーニ発着・アテネ〜イスタンブール便は受託手荷物なしの区間あり。液体量やサイズを機内持込ルールに収める', done: false },
+    { category: '機内・手荷物ルール対応', text: 'モバイルバッテリーは必ず機内持込手荷物に入れる', done: false },
+    { category: '服装', text: '歩きやすい靴（アクロポリスの石畳、カッパドキアの岩場、洞窟ホテルの階段など）', done: false },
+    { category: '服装', text: '肌の露出を抑えた服・ストール（アヤソフィア／ブルーモスク見学時は肩とひざを隠す）', done: false },
+    { category: '服装', text: '水着・ビーチサンダル（サントリーニ）', done: false },
+    { category: '服装', text: '帽子・サングラス（真夏の強い日差し対策）', done: false },
+    { category: '服装', text: '羽織れる上着（カッパドキアの熱気球は早朝で冷え込むことがある）', done: false },
+    { category: '電子機器', text: '変換プラグ（ギリシャ・トルコはCタイプ／SEタイプ、220V）', done: false },
+    { category: '電子機器', text: '各種充電器・ケーブル', done: false },
+    { category: '電子機器', text: 'カメラ・予備バッテリー', done: false },
+    { category: '健康・衛生', text: '日焼け止め（真夏のギリシャ・トルコは日差しが強い）', done: false },
+    { category: '健康・衛生', text: '常備薬・胃腸薬', done: false },
+    { category: '健康・衛生', text: '除菌シート・ハンドジェル', done: false },
+    { category: '健康・衛生', text: '虫除け（屋外での観光が多い日程）', done: false },
+    { category: 'その他', text: '折りたたみエコバッグ・軽量デイバッグ（観光中の荷物用）', done: false },
+    { category: 'その他', text: '水筒（乾燥した気候なのでこまめな水分補給に）', done: false },
+    { category: 'その他', text: 'オフラインでも使える地図アプリの準備（Googleマップのオフライン保存など）', done: false }
+  ];
+
+  var packingKey = 'trip2026_packing';
+  var storedPacking = null;
+  try { storedPacking = JSON.parse(localStorage.getItem(packingKey)); } catch(e) { storedPacking = null; }
+  var packingItems = (storedPacking && storedPacking.length) ? storedPacking : defaultPacking;
+
+  var packingListEl = document.getElementById('packing-list');
+  var packingInputEl = document.getElementById('packing-input');
+  var packingAddBtn = document.getElementById('packing-add');
+
+  function savePacking(){
+    localStorage.setItem(packingKey, JSON.stringify(packingItems));
+  }
+
+  function renderPacking(){
+    if(!packingListEl) return;
+    packingListEl.innerHTML = '';
+    var order = [];
+    var byCategory = {};
+    packingItems.forEach(function(item){
+      var cat = item.category || 'その他';
+      if(!byCategory[cat]){ byCategory[cat] = []; order.push(cat); }
+      byCategory[cat].push(item);
+    });
+    order.forEach(function(cat){
+      var groupDiv = document.createElement('div');
+      groupDiv.className = 'packing-group';
+      var h4 = document.createElement('h4');
+      h4.textContent = cat;
+      groupDiv.appendChild(h4);
+      var ul = document.createElement('ul');
+      ul.className = 'todo-list';
+      byCategory[cat].forEach(function(item){
+        var li = document.createElement('li');
+        li.className = 'todo-item' + (item.done ? ' done' : '');
+
+        var checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = !!item.done;
+        checkbox.addEventListener('change', function(){
+          item.done = checkbox.checked;
+          savePacking();
+          renderPacking();
+        });
+
+        var span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = item.text;
+
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'todo-del';
+        del.textContent = '✕';
+        del.addEventListener('click', function(){
+          var realIdx = packingItems.indexOf(item);
+          if(realIdx > -1) packingItems.splice(realIdx, 1);
+          savePacking();
+          renderPacking();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+      groupDiv.appendChild(ul);
+      packingListEl.appendChild(groupDiv);
+    });
+  }
+
+  function addPackingItem(){
+    var val = packingInputEl.value.trim();
+    if(!val) return;
+    packingItems.push({ category: 'その他', text: val, done: false });
+    packingInputEl.value = '';
+    savePacking();
+    renderPacking();
+  }
+
+  if(packingAddBtn){
+    packingAddBtn.addEventListener('click', addPackingItem);
+    packingInputEl.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ addPackingItem(); }
+    });
+  }
+
+  renderPacking();
+
+  // ---- あったら便利リスト ----
+  var defaultNiceToHave = [
+    { text: '携帯用扇風機・冷却タオル（真夏は40度近くなることもある猛暑対策）', done: false },
+    { text: '経口補水パウダー・塩分タブレット（熱中症対策）', done: false },
+    { text: '折りたたみ日傘（日差しがかなり強い）', done: false },
+    { text: '洗濯用洗剤シート（長期日程なので現地で洗濯する場合に）', done: false },
+    { text: '圧縮袋・小型ラゲッジスケール（受託手荷物なしの区間があるため、荷物の重さ・かさを事前チェック）', done: false },
+    { text: '小銭入れ（トイレ利用料や少額の寄付など、小額の現金が必要な場面が多い）', done: false },
+    { text: '耳栓・アイマスク（早朝便や熱気球ツアーの早起きに）', done: false },
+    { text: 'オフライン翻訳アプリ・簡単なギリシャ語／トルコ語フレーズ集', done: false },
+    { text: 'ジップロックなどの小さな袋（機内持込の液体物整理や、濡れたビーチグッズの収納に）', done: false }
+  ];
+
+  var niceKey = 'trip2026_nicetohave';
+  var storedNice = null;
+  try { storedNice = JSON.parse(localStorage.getItem(niceKey)); } catch(e) { storedNice = null; }
+  var niceItems = (storedNice && storedNice.length) ? storedNice : defaultNiceToHave;
+
+  var niceListEl = document.getElementById('nice-list');
+  var niceInputEl = document.getElementById('nice-input');
+  var niceAddBtn = document.getElementById('nice-add');
+
+  function saveNice(){
+    localStorage.setItem(niceKey, JSON.stringify(niceItems));
+  }
+
+  function renderNice(){
+    if(!niceListEl) return;
+    niceListEl.innerHTML = '';
+    niceItems.forEach(function(item){
+      var li = document.createElement('li');
+      li.className = 'todo-item' + (item.done ? ' done' : '');
+
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !!item.done;
+      checkbox.addEventListener('change', function(){
+        item.done = checkbox.checked;
+        saveNice();
+        renderNice();
+      });
+
+      var span = document.createElement('span');
+      span.className = 'todo-text';
+      span.textContent = item.text;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'todo-del';
+      del.textContent = '✕';
+      del.addEventListener('click', function(){
+        var realIdx = niceItems.indexOf(item);
+        if(realIdx > -1) niceItems.splice(realIdx, 1);
+        saveNice();
+        renderNice();
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(del);
+      niceListEl.appendChild(li);
+    });
+  }
+
+  function addNiceItem(){
+    var val = niceInputEl.value.trim();
+    if(!val) return;
+    niceItems.push({ text: val, done: false });
+    niceInputEl.value = '';
+    saveNice();
+    renderNice();
+  }
+
+  if(niceAddBtn){
+    niceAddBtn.addEventListener('click', addNiceItem);
+    niceInputEl.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ addNiceItem(); }
+    });
+  }
+
+  renderNice();
 
   // ---- やることリスト ----
   var defaultTodos = [
